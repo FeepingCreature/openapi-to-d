@@ -666,9 +666,6 @@ class Render
                     responseType = cast() response.schema;
                     continue;
                 }
-                // produced by the networking lib
-                if (response.code == "422") continue;
-
                 enforce(response.schema is null, "Error response cannot return body");
 
                 const member = codeToMember(response.code);
